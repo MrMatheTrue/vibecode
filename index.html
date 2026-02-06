@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibecode AI Landing Page Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css" rel="stylesheet" />
+    <!-- GrapesJS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs@0.21.2/dist/css/grapes.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/grapesjs-preset-webpage@1.0.2/dist/grapesjs-preset-webpage.min.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Sidebar (Chat & Controls) -->
+        <div id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>Vibecode AI</span>
+                </div>
+                <div class="header-actions">
+                    <button id="templates-btn" class="icon-button" title="Modelos Prontos">
+                        <i class="fas fa-border-all"></i>
+                    </button>
+                    <button id="new-chat-button" class="icon-button" title="Novo Chat">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="chat-history-container">
+                <!-- Chat messages will appear here -->
+                <div class="chat-message ai-message">
+                    <div class="message-content">
+                        Olá! Com o novo editor visual, posso criar landing pages profissionais. Descreva o que você
+                        precisa ou envie uma imagem!
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="image-upload-preview" id="image-preview-container"></div>
+                <div class="input-wrapper">
+                    <button id="upload-btn" class="icon-button" title="Adicionar Imagem">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <input type="file" id="image-upload" accept="image/*" multiple hidden>
+                    <textarea id="prompt-input" placeholder="Descreva sua landing page..."></textarea>
+                    <button id="send-btn" class="primary-button-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Preview Area -->
+        <div id="main-preview">
+            <div class="preview-header">
+                <div class="actions">
+                    <button id="view-code-btn" class="secondary-button-small">
+                        <i class="fas fa-code"></i> Ver Código
+                    </button>
+                </div>
+            </div>
+
+            <div class="preview-container">
+                <!-- GrapesJS Editor Container -->
+                <div id="gjs" style="height:100%; overflow:hidden;"></div>
+            </div>
+
+            <!-- Code Overlay (Hidden by default) -->
+            <div id="code-overlay" class="hidden">
+                <div class="overlay-header">
+                    <h3>Código Fonte</h3>
+                    <div class="code-tabs">
+                        <button class="code-tab active" data-tab="html">HTML</button>
+                        <button class="code-tab" data-tab="css">CSS</button>
+                        <button class="code-tab" data-tab="js">JavaScript</button>
+                    </div>
+                    <button id="close-code-btn" class="icon-button"><i class="fas fa-times"></i></button>
+                </div>
+
+                <div class="code-content-container">
+                    <pre id="code-html" class="code-block active"><code class="language-html"></code></pre>
+                    <pre id="code-css" class="code-block"><code class="language-css"></code></pre>
+                    <pre id="code-js" class="code-block"><code class="language-javascript"></code></pre>
+                </div>
+
+                <div class="overlay-actions">
+                    <button id="copy-code-btn" class="primary-button">Copiar Código Ativo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+
+    <!-- GrapesJS JS -->
+    <!-- GrapesJS JS -->
+    <script src="https://unpkg.com/grapesjs@0.21.2/dist/grapes.min.js"></script>
+    <script src="https://unpkg.com/grapesjs-preset-webpage@1.0.2/dist/grapesjs-preset-webpage.min.js"></script>
+
+    <script src="js/templates.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Templates Modal -->
+    <div id="templates-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Escolha um Template</h3>
+                <button id="close-templates-btn" class="icon-button"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="templates-list" class="templates-grid">
+                <!-- Templates will be injected here -->
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
